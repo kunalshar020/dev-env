@@ -7,7 +7,6 @@ dry_run="0"
 echo $script_dir
 
 while [[ $# -gt 0 ]]; do
-    echo "ARG: \"$1\""
     if [[ "$1" == "--dry" ]]; then
         dry_run="1"
     else
@@ -31,7 +30,6 @@ runs_dir=$(find "$script_dir/runs" \
 
 for s in $runs_dir; do
     if basename $s | grep -vq "$filter"; then
-        log "grep \"$filter\" filtered out $s"
         continue
     fi
 
