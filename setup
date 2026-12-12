@@ -1,42 +1,39 @@
 #!/usr/bin/env bash
-script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 
 filter=""
 dry_run="0"
 
-echo $script_dir
-
 while [[ $# -gt 0 ]]; do
-    if [[ "$1" == "--dry" ]]; then
-        dry_run="1"
-    else
-        filter="$1"
-    fi
-    shift
+  if [[ "$1" == "--dry" ]]; then
+    dry_run="1"
+  else
+    filter="$1"
+  fi
+  shift
 done
 
 log() {
-    if [[ $dry_run == "1" ]]; then
-        echo "[DRY_RUN]: $1"
-    else
-        echo "$1"
-    fi
+  if [[ $dry_run == "1" ]]; then
+    echo "[DRY_RUN]: $1"
+  else
+    echo "$1"
+  fi
 }
 
 runs_dir=$(find "$script_dir/runs" \
-    -mindepth 1 \
-    -maxdepth 1 \
-    -perm -u=x)
+  -mindepth 1 \
+  -maxdepth 1 \
+  -perm -u=x)
 
 for s in $runs_dir; do
-    if basename $s | grep -vq "$filter"; then
-        continue
-    fi
+  if basename $s | grep -vq "$filter"; then
+    continue
+  fi
 
-    log "running script: $s"
+  log "running script: $(basename $s)"
 
-    if [[ $dry_run == "0" ]]; then
-        $s
-    fi
+  if [[ $dry_run == "0" ]]; then
+    $s
+  fi
 done
-
