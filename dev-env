@@ -36,4 +36,4 @@ update_files() {
   popd &>/dev/null
 }
 
-update_files ./env/.config ~/.config
+update_files ./env/.config $HOME/.config
