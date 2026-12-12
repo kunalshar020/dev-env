@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+
+filter=""
+dry_run="0"
+
+if [[ "$1" == "--dry" ]]; then
+  dry_run="1"
+fi
+
+log() {
+  if [[ $dry_run == "1" ]]; then
+    echo "[DRY_RUN]: $1"
+  else
+    echo "$1"
+  fi
+}
+
+update_files() {
+  log "Copying over files from: $1"
+  pushd $1 &>/dev/null
+  configs=$(find . -mindepth 1 -maxdepth 1 -type d)
+  log "Copying files to: $2"
+  for c in $configs; do
+    directory=${2%/}/${c#./}
+    log "removing: rm -rf $directory"
+    if [[ $dry_run == "0" ]]; then
+      rm -rf $directory
+    fi
+
+    log "copying env: cp $c $2"
+    if [[ $dry_run == "0" ]]; then
+      cp -r ./$c $2
+    fi
+  done
+  popd &>/dev/null
+}
+
+update_files ./env/.config ~/.config
