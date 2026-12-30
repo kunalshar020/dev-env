@@ -1,0 +1,3 @@
+[submodule "env/.config/env/.config/nvim"]
+	path = env/.config/env/.config/nvim
+	url = https://github.com/kunalshar020/nvim-config
